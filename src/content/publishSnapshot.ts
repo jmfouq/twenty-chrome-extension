@@ -5,7 +5,7 @@ const REFRESH_DELAY_MS = 400;
 // Reloading the extension orphans scripts already injected in open tabs: chrome.runtime disappears.
 const isExtensionAlive = () => Boolean(globalThis.chrome?.runtime?.id);
 
-export const publishSnapshot = (extract: () => PageSnapshot) => {
+export const publishSnapshot = (extract: () => PageSnapshot, shadowHostSelector?: string) => {
   let lastSignature = '';
   let refreshTimer: number | undefined;
   let observer: MutationObserver | null = null;
@@ -17,12 +17,26 @@ export const publishSnapshot = (extract: () => PageSnapshot) => {
     window.removeEventListener('popstate', scheduleRefresh);
   };
 
+  const observedShadowRoots = new WeakSet<ShadowRoot>();
+
+  // Mutations inside a shadow root never reach the observer on document.body.
+  const observeShadowRoot = () => {
+    const shadowRoot = shadowHostSelector ? document.querySelector(shadowHostSelector)?.shadowRoot : null;
+
+    if (observer && shadowRoot && !observedShadowRoots.has(shadowRoot)) {
+      observedShadowRoots.add(shadowRoot);
+      observer.observe(shadowRoot, { childList: true, subtree: true });
+    }
+  };
+
   const publishIfChanged = () => {
     if (!isExtensionAlive()) {
       stop();
 
       return;
     }
+
+    observeShadowRoot();
 
     const snapshot = extract();
     const signature = JSON.stringify(snapshot);

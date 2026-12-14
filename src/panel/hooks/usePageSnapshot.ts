@@ -11,6 +11,7 @@ const SUPPORTED_SITES = [
   { source: 'outlook', urlPrefix: 'https://outlook.live.com/', contentScript: 'outlook-content.js' },
   { source: 'outlook', urlPrefix: 'https://outlook.office.com/', contentScript: 'outlook-content.js' },
   { source: 'outlook', urlPrefix: 'https://outlook.office365.com/', contentScript: 'outlook-content.js' },
+  { source: 'whatsapp', urlPrefix: 'https://web.whatsapp.com/', contentScript: 'whatsapp-content.js' },
   { source: 'linkedin', urlPrefix: 'https://www.linkedin.com/', contentScript: 'linkedin-content.js' },
 ] as const;
 

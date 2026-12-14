@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Twenty pour Gmail, Outlook, Agenda, LinkedIn et le web",
+  "name": "Twenty pour Gmail, Outlook, Agenda, LinkedIn, WhatsApp et le web",
   "version": "0.1.0",
-  "description": "Voir, ajouter et modifier dans Twenty les contacts et sociétés de Gmail, Outlook, LinkedIn et des sites que tu visites.",
+  "description": "Voir, ajouter et modifier dans Twenty les contacts et sociétés de Gmail, Outlook, LinkedIn, WhatsApp et des sites que tu visites.",
   "action": {
     "default_title": "Ouvrir Twenty",
     "default_icon": {
@@ -32,7 +32,9 @@
     "https://outlook.office.com/*",
     "https://outlook.office365.com/*",
     "https://www.linkedin.com/*",
-    "https://mail-attachment.googleusercontent.com/*"
+    "https://mail-attachment.googleusercontent.com/*",
+    "https://web.whatsapp.com/*",
+    "https://*.withtwenty.com/*"
   ],
   "optional_host_permissions": [
     "https://*/*",
@@ -75,6 +77,15 @@
       ],
       "js": [
         "linkedin-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp-content.js"
       ],
       "run_at": "document_idle"
     }

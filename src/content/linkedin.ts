@@ -1,5 +1,6 @@
 import { extractLinkedinSnapshot } from './extractLinkedinSnapshot';
 import { findWebsiteInAboutPage } from './findWebsiteInAboutPage';
+import { LINKEDIN_SHADOW_HOST_SELECTOR } from './extractOpenConversation';
 import { publishSnapshot } from './publishSnapshot';
 
 const websitesByCompanyUrl = new Map<string, string | null>();
@@ -29,4 +30,4 @@ const getAboutPageWebsite = (companyUrl: string) => {
 const requestRefresh = publishSnapshot(() => ({
   source: 'linkedin',
   ...extractLinkedinSnapshot(document, location.href, { getAboutPageWebsite }),
-}));
+}), LINKEDIN_SHADOW_HOST_SELECTOR);

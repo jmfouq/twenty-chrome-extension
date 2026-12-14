@@ -25,6 +25,15 @@ export class SignedOutError extends Error {
   }
 }
 
+export class HostBlockedError extends Error {
+  constructor(readonly origin: string) {
+    super(`Chrome a bloqué l'accès à ${origin}.`);
+  }
+}
+
+// Twenty answers the deprecated /s/ path with the address the route moved to.
+const MOVED_ROUTE_PATTERN = /Call it at (https:\/\/\S+?) instead/;
+
 export class TwentyApiError extends Error {
   constructor(
     message: string,
@@ -36,6 +45,7 @@ export class TwentyApiError extends Error {
 
 export class TwentyClient {
   private refreshing: Promise<TwentySession> | null = null;
+  private appRouteBaseUrl: string | null = null;
 
   constructor(
     private session: TwentySession,
@@ -88,6 +98,45 @@ export class TwentyClient {
       }
 
       return response.result;
+    });
+  }
+
+  // Calls an HTTP route of an installed app, such as the LinkedIn connector's settings.
+  callAppRoute<TResponse>(path: string, body: Record<string, unknown> = {}): Promise<TResponse> {
+    return this.withFreshToken(async () => {
+      const post = async (url: string) => {
+        try {
+          return await requestJson<TResponse>(url, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${this.session.accessToken}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+        } catch (error) {
+          if (error instanceof TypeError) {
+            throw new HostBlockedError(new URL(url).origin);
+          }
+
+          throw error;
+        }
+      };
+
+      if (this.appRouteBaseUrl) {
+        return post(`${this.appRouteBaseUrl}${path}`);
+      }
+
+      try {
+        return await post(`${this.session.serverUrl}/s${path}`);
+      } catch (error) {
+        const movedUrl = error instanceof HttpError ? JSON.stringify(error.body).match(MOVED_ROUTE_PATTERN)?.[1] : null;
+
+        if (!movedUrl?.endsWith(path)) {
+          throw error;
+        }
+
+        this.appRouteBaseUrl = movedUrl.slice(0, -path.length);
+
+        return post(movedUrl);
+      }
     });
   }
 

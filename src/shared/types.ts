@@ -36,9 +36,14 @@ export type LinkedinCompanyPage = {
   logoUrl: string | null;
 };
 
+export type OpenConversation = { name: string };
+
 export type LinkedinSnapshot = {
   page: LinkedinPersonPage | LinkedinCompanyPage | null;
+  conversation: OpenConversation | null;
 };
+
+export type WhatsappSnapshot = { conversation: OpenConversation | null };
 
 export type WebsiteSnapshot = {
   url: string;
@@ -51,6 +56,7 @@ export type PageSnapshot =
   | ({ source: 'calendar' } & GmailSnapshot)
   | ({ source: 'outlook' } & GmailSnapshot)
   | ({ source: 'linkedin' } & LinkedinSnapshot)
+  | ({ source: 'whatsapp' } & WhatsappSnapshot)
   | ({ source: 'website' } & WebsiteSnapshot);
 
 export type ExtensionMessage =

@@ -1,4 +1,5 @@
 import { parseLinkedinUrl, toCanonicalLinkedinUrl } from '../shared/linkedinUrl';
+import { extractLinkedinConversation } from './extractOpenConversation';
 import { type LinkedinCompanyPage, type LinkedinPersonPage, type LinkedinSnapshot } from '../shared/types';
 
 const CURRENT_COMPANY_LABEL_PATTERN = /(?:current company|entreprise actuelle)\s*:\s*([^.]+)/i;
@@ -270,9 +271,10 @@ export const extractLinkedinSnapshot = (
   options: ExtractOptions = {},
 ): LinkedinSnapshot => {
   const key = parseLinkedinUrl(pageUrl);
+  const conversation = extractLinkedinConversation(document);
 
   if (!key) {
-    return { page: null };
+    return { page: null, conversation };
   }
 
   const canonicalUrl = toCanonicalLinkedinUrl(pageUrl);
@@ -282,5 +284,6 @@ export const extractLinkedinSnapshot = (
       key.kind === 'person'
         ? extractPersonPage(document, canonicalUrl)
         : extractCompanyPage(document, canonicalUrl, options),
+    conversation,
   };
 };

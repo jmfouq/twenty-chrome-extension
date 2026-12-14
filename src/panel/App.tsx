@@ -9,6 +9,7 @@ import {
 import { clearSession, readSession, type TwentySession } from "./auth/session";
 import { ConnectScreen } from "./components/ConnectScreen";
 import { ContactSearch } from "./components/ContactSearch";
+import { ConversationImport } from "./components/ConversationImport";
 import { LinkedinView } from "./components/LinkedinView";
 import { MainView } from "./components/MainView";
 import { WebsiteView } from "./components/WebsiteView";
@@ -147,7 +148,7 @@ export const App = () => {
       {!isSearching && page.status === "unsupported" && (
         <div className="empty-state">
           <p>
-            Ouvre un email dans Gmail ou Outlook, un événement dans Google Agenda, un
+            Ouvre un email dans Gmail ou Outlook, une conversation WhatsApp, un événement dans Google Agenda, un
             profil LinkedIn ou le site d'une entreprise.
           </p>
         </div>
@@ -174,6 +175,29 @@ export const App = () => {
         )}
       {!isSearching &&
         page.status === "ready" &&
+        (page.snapshot.source === "linkedin" ||
+          page.snapshot.source === "whatsapp") &&
+        page.snapshot.conversation && (
+          <div className="padded">
+            <ConversationImport
+              key={`${page.snapshot.source}:${page.snapshot.conversation.name}`}
+              client={client}
+              provider={page.snapshot.source}
+              conversationName={page.snapshot.conversation.name}
+              showPersonCard={!("page" in page.snapshot && page.snapshot.page)}
+            />
+          </div>
+        )}
+      {!isSearching &&
+        page.status === "ready" &&
+        page.snapshot.source === "whatsapp" &&
+        !page.snapshot.conversation && (
+          <div className="empty-state">
+            <p>Ouvre une conversation WhatsApp pour l'ajouter à Twenty.</p>
+          </div>
+        )}
+      {!isSearching &&
+        page.status === "ready" &&
         page.snapshot.source === "linkedin" &&
         (page.snapshot.page ? (
           <LinkedinView
@@ -182,12 +206,14 @@ export const App = () => {
             page={page.snapshot.page}
           />
         ) : (
-          <div className="empty-state">
-            <p>
-              Ouvre le profil d'une personne ou la page d'une entreprise sur
-              LinkedIn.
-            </p>
-          </div>
+          !page.snapshot.conversation && (
+            <div className="empty-state">
+              <p>
+                Ouvre le profil d'une personne, la page d'une entreprise ou une
+                conversation sur LinkedIn.
+              </p>
+            </div>
+          )
         ))}
     </div>
   );

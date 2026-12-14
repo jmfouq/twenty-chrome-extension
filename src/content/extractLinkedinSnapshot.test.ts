@@ -15,6 +15,7 @@ describe('extractLinkedinSnapshot', () => {
       extractLinkedinSnapshot(buildDocument('<main><h1>Feed</h1></main>'), 'https://www.linkedin.com/feed/'),
     ).toEqual({
       page: null,
+      conversation: null,
     });
   });
 
@@ -48,6 +49,7 @@ describe('extractLinkedinSnapshot', () => {
         companyUrl: 'https://www.linkedin.com/company/12345',
         photoUrl: null,
       },
+      conversation: null,
     });
   });
 
@@ -201,6 +203,7 @@ describe('extractLinkedinSnapshot', () => {
         website: 'https://www.mirakl.com/',
         logoUrl: 'https://media.licdn.com/dms/image/v2/C560/company-logo_200_200/0',
       },
+      conversation: null,
     });
   });
 
@@ -231,6 +234,7 @@ describe('extractLinkedinSnapshot', () => {
         website: 'https://www.acme.com/',
         logoUrl: null,
       },
+      conversation: null,
     });
   });
 });

@@ -923,3 +923,31 @@ a.chat-reference:hover {
 .interaction-summary .field {
   grid-template-columns: 110px 1fr;
 }
+
+.conversation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.conversation-name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.conversation-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.conversation-choice select {
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}

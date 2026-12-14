@@ -14,6 +14,7 @@ const linkedinPersonPage: PageSnapshot = {
     companyUrl: 'https://www.linkedin.com/company/ernw/',
     photoUrl: null,
   },
+  conversation: null,
 };
 
 const gmailPage: PageSnapshot = {

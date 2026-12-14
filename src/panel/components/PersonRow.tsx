@@ -89,14 +89,14 @@ export const PersonRow = ({
             <EditableField
               label="Prénom"
               value={person.name?.firstName || null}
-              onSave={saveField((firstName) => ({ name: { firstName } }))}
+              onSave={saveField((firstName) => ({ name: { firstName, lastName: person.name?.lastName ?? '' } }))}
             />
           )}
           {'name' in person && (
             <EditableField
               label="Nom"
               value={person.name?.lastName || null}
-              onSave={saveField((lastName) => ({ name: { lastName } }))}
+              onSave={saveField((lastName) => ({ name: { firstName: person.name?.firstName ?? '', lastName } }))}
             />
           )}
           {'jobTitle' in person && (
